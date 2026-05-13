@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  STAFF
+  MANAGER
+  ADMIN
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  role         UserRole  @default(STAFF)
+  buildingId   String?
+  building     Building? @relation(fields: [buildingId], references: [id])
+  workLogs     WorkLog[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Building {
+  id                   String   @id @default(cuid())
+  name                 String
+  address              String   @default("")
+  lat                  Float
+  lng                  Float
+  geofenceRadiusMeters Int      @default(50)
+  /// Structured floors, blocks, numbering, and special levels (Json). See lib/floor-plan.ts.
+  floorPlan            Json?
+  zones                Zone[]
+  users                User[]
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model Zone {
+  id            String    @id @default(cuid())
+  buildingId  String
+  building      Building  @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  qrSlug        String    @unique
+  title         String
+  benchmarkMins Int
+  sortOrder     Int       @default(0)
+  /// 0-based index into floorPlan.blockLabels. Null if not tied to a block.
+  blockIndex    Int?
+  /// Floor or level code, e.g. "12", "B2", "G". Used with floorPlan and QR filters.
+  floorCode     String?
+  /// Optional ordering key within the same floor for reports and QR studio.
+  floorSortIndex Int?
+  tasks         Task[]
+  workLogs      WorkLog[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([buildingId])
+  @@index([buildingId, floorCode])
+  @@index([buildingId, blockIndex])
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  zoneId    String
+  zone      Zone     @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+  title     String
+  sortOrder Int      @default(0)
+  /// Optional override of zone floor for filtering and signage. Null inherits zone.floorCode.
+  floorCode     String?
+  floorSortIndex Int?
+  createdAt DateTime @default(now())
+
+  @@index([zoneId])
+  @@index([zoneId, floorCode])
+}
+
+model WorkLog {
+  id               String    @id @default(cuid())
+  zoneId           String
+  zone             Zone      @relation(fields: [zoneId], references: [id])
+  userId           String
+  user             User      @relation(fields: [userId], references: [id])
+  startTime        DateTime
+  endTime          DateTime?
+  durationMins     Int?
+  geofenceStatus   String
+  auditStatus      String    @default("VALID")
+  completedTaskIds String[]
+  scanLat          Float?
+  scanLng          Float?
+  distanceMeters   Int?
+  createdAt        DateTime  @default(now())
+
+  @@index([zoneId])
+  @@index([userId])
+  @@index([createdAt])
+}
