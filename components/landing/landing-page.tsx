@@ -44,18 +44,18 @@ interface LogEntry {
 
 const featureCards: FeatureCard[] = [
   {
-    title: 'Precision Geofencing',
-    description: 'QR-validated logs with 50m accuracy.',
+    title: 'Clear Proof of Work',
+    description: 'Each completed area has a digital record tied to place, time, and task list.',
     icon: MapPinned,
   },
   {
-    title: 'Offline-First Resilience',
-    description: 'Zero data loss in lifts or basements.',
+    title: 'Better Supervisor Visibility',
+    description: 'See cleaning progress across common areas and buildings without chasing updates.',
     icon: WifiOff,
   },
   {
-    title: 'Native Web Push',
-    description: 'Real-time manager alerts without third-party apps.',
+    title: 'More Consistent Service',
+    description: 'Standardized checklists help teams deliver the same standard across every shift.',
     icon: BellRing,
   },
 ]
@@ -253,10 +253,10 @@ export function LandingPage() {
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-white/80 md:flex">
             <a className="transition-colors hover:text-primary" href="#system-specs">
-              System Specs
+              Why CondoClean
             </a>
             <a className="transition-colors hover:text-primary" href="#playground">
-              Playground
+              See the Demo
             </a>
           </nav>
 
@@ -274,15 +274,15 @@ export function LandingPage() {
           <div className="space-y-8">
             <div className="space-y-4">
               <div className="font-mono text-sm uppercase tracking-[0.24em] text-primary">
-                Terminal-Chic Operations Surface
+                Built for JMBs, MCs, managers, and cleaning operators
               </div>
               <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Real-Time Accountability: Geofenced Cleaning Management.
+                Know What Was Cleaned. When It Was Done. Who Did It.
               </h1>
               <p className="max-w-2xl text-base leading-7 text-white/72 sm:text-lg">
-                CondoClean verifies the right cleaner, in the right zone, at the right time. QR
-                validation, GPS distance checks, offline-safe task logging, and native web push
-                keep managers informed without adding another app install.
+                CondoClean helps residence bodies, property managers, and cleaning company owners
+                track cleaning work with real-time check-ins, location verification, and clear
+                task records across shared facilities and residential sites.
               </p>
             </div>
 
@@ -291,7 +291,7 @@ export function LandingPage() {
                 asChild
                 className="h-14 rounded-[4px] border-4 border-primary bg-primary px-6 text-base font-semibold text-black hover:bg-primary"
               >
-                <a href="#playground">Open Playground</a>
+                <a href="#playground">See the Demo</a>
               </Button>
 
               <Button
@@ -299,40 +299,41 @@ export function LandingPage() {
                 variant="outline"
                 className="h-14 rounded-[4px] border-4 border-white bg-transparent px-6 text-base font-semibold text-white hover:bg-white hover:text-black"
               >
-                <Link href="/login">Operator Login</Link>
+                <a href="mailto:condoclean@arwindpianist.com">Request a Walkthrough</a>
               </Button>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div className={cn(panelClassName, 'p-4')}>
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                  Geofence
+                  Proof of Work
                 </div>
-                <div className="mt-3 text-3xl font-semibold">50m</div>
+                <div className="mt-3 text-3xl font-semibold">Per Task</div>
                 <p className="mt-2 text-sm leading-6 text-white/70">
-                  Distance validation uses the Haversine formula against a target building anchor.
+                  Staff check in by area and complete task lists with a clear digital record of
+                  what was done.
                 </p>
               </div>
 
               <div className={cn(panelClassName, 'p-4')}>
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                  Offline Queue
+                  Visibility
                 </div>
-                <div className="mt-3 text-3xl font-semibold">Local</div>
+                <div className="mt-3 text-3xl font-semibold">Live</div>
                 <p className="mt-2 text-sm leading-6 text-white/70">
-                  Interaction state is saved locally first, then mirrored into a simulated cloud
-                  sync flow.
+                  Managers and supervisors can see cleaning progress without waiting for manual
+                  reports or chat updates.
                 </p>
               </div>
 
               <div className={cn(panelClassName, 'p-4')}>
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                  Alerts
+                  Consistency
                 </div>
-                <div className="mt-3 text-3xl font-semibold">Push</div>
+                <div className="mt-3 text-3xl font-semibold">Every Shift</div>
                 <p className="mt-2 text-sm leading-6 text-white/70">
-                  Native web push keeps managers current without relying on chat groups or call
-                  trees.
+                  Standardized checklists reduce missed steps and help maintain the same cleaning
+                  standard across every site.
                 </p>
               </div>
             </div>
@@ -342,10 +343,11 @@ export function LandingPage() {
             <div className="flex items-center justify-between border-b-4 border-white/10 pb-4">
               <div>
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                  Live Spec Sheet
+                  Why Teams Choose CondoClean
                 </div>
                 <p className="mt-2 text-sm text-white/70">
-                  High-contrast operational UI for staff and building managers.
+                  Designed for residential properties and cleaning operators who need stronger
+                  accountability without making staff workflows harder.
                 </p>
               </div>
               <ShieldCheck className="h-8 w-8 text-primary" />
@@ -353,20 +355,20 @@ export function LandingPage() {
 
             <div className="grid gap-3 text-sm text-white/76">
               <div className="flex items-center justify-between rounded-[4px] border-4 border-white/10 px-4 py-3">
-                <span>Runtime</span>
-                <span className="font-mono text-primary">Next.js 16 / Tailwind v4</span>
+                <span>Built For</span>
+                <span className="font-mono text-primary">JMBs / MCs / Managers</span>
               </div>
               <div className="flex items-center justify-between rounded-[4px] border-4 border-white/10 px-4 py-3">
-                <span>Validation Path</span>
-                <span className="font-mono text-primary">QR -&gt; GPS -&gt; Checklist</span>
+                <span>Best For</span>
+                <span className="font-mono text-primary">Shared Areas / Multi-Site Oversight</span>
               </div>
               <div className="flex items-center justify-between rounded-[4px] border-4 border-white/10 px-4 py-3">
-                <span>State Model</span>
-                <span className="font-mono text-primary">Local Queue / Simulated Neon</span>
+                <span>What You Gain</span>
+                <span className="font-mono text-primary">Clear Records / Faster Supervision</span>
               </div>
               <div className="flex items-center justify-between rounded-[4px] border-4 border-white/10 px-4 py-3">
-                <span>Manager Output</span>
-                <span className="font-mono text-primary">Live Terminal Feed</span>
+                <span>Staff Experience</span>
+                <span className="font-mono text-primary">Simple Scan / Verify / Complete</span>
               </div>
             </div>
           </div>
@@ -377,14 +379,14 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="font-mono text-sm uppercase tracking-[0.24em] text-primary">
-              System Specs
+              Why CondoClean
             </div>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Built for verifiable field execution, not vague reporting.
+              A simpler way to manage cleaning accountability.
             </h2>
             <p className="mt-4 text-base leading-7 text-white/72">
-              Each surface below maps directly to a production concern: location proof, offline
-              continuity, and low-latency alerting for managers operating multiple towers.
+              Whether you oversee one residence or multiple teams, CondoClean helps you reduce
+              complaints, improve consistency, and see what is happening without extra admin work.
             </p>
           </div>
 
@@ -412,14 +414,14 @@ export function LandingPage() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="font-mono text-sm uppercase tracking-[0.24em] text-primary">
-              Playground
+              See the Demo
             </div>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Simulated Environment
+              See CondoClean in action.
             </h2>
             <p className="mt-4 text-base leading-7 text-white/72">
-              The left panel requests real browser geolocation. The right panel mirrors every local
-              state change as a manager-facing terminal feed. No network writes occur in this demo.
+              This live demo shows how a cleaner checks into a location, verifies presence,
+              completes assigned tasks, and updates management in real time.
             </p>
           </div>
 
@@ -431,7 +433,7 @@ export function LandingPage() {
                     <div className="font-mono text-xs uppercase tracking-[0.22em] text-primary">
                       Staff Device
                     </div>
-                    <div className="mt-1 text-sm text-white/72">Gym Zone / Live Browser GPS</div>
+                    <div className="mt-1 text-sm text-white/72">Cleaner check-in for the gym area</div>
                   </div>
 
                   <div className="relative grid grid-cols-2 overflow-hidden rounded-[4px] border-4 border-white/10 bg-[#050505] text-[11px] font-semibold uppercase tracking-[0.14em]">
@@ -506,13 +508,13 @@ export function LandingPage() {
                     className="h-14 rounded-[4px] border-4 border-primary bg-primary text-base font-semibold text-black hover:bg-primary disabled:opacity-60"
                   >
                     <ScanLine className="h-5 w-5" />
-                    {geofence.status === 'requesting' ? 'Requesting location' : 'Scan Gym QR'}
+                    {geofence.status === 'requesting' ? 'Checking location' : 'Start Demo Check-In'}
                   </Button>
 
                   <div className="rounded-[4px] border-4 border-white/10 p-4">
                     <div className="flex items-center justify-between">
                       <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                        Geofence Indicator
+                        Location Check
                       </div>
                       <div className="font-mono text-xs uppercase tracking-[0.18em] text-white/68">
                         {statusLabel}
@@ -579,7 +581,7 @@ export function LandingPage() {
                   <div className="rounded-[4px] border-4 border-white/10 p-4">
                     <div className="flex items-center justify-between">
                       <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                        Gym Task Library
+                        Assigned Tasks
                       </div>
                       <div className="font-mono text-xs uppercase tracking-[0.18em] text-white/68">
                         {completedCount}/{taskLibrary.length} complete
@@ -656,9 +658,11 @@ export function LandingPage() {
               <div className="flex flex-wrap items-start justify-between gap-4 border-b-4 border-white/10 pb-4">
                 <div>
                   <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                    Manager Dashboard
+                    Manager View
                   </div>
-                  <h3 className="mt-2 text-2xl font-semibold text-white">Live terminal feed</h3>
+                  <h3 className="mt-2 text-2xl font-semibold text-white">
+                    Live updates as work is completed
+                  </h3>
                 </div>
 
                 <div className="grid gap-2 sm:grid-cols-3">
@@ -692,7 +696,7 @@ export function LandingPage() {
                 className="mt-5 overflow-hidden rounded-[4px] border-4 border-primary bg-black"
               >
                 <div className="border-b-4 border-primary/35 px-4 py-3 font-mono text-xs uppercase tracking-[0.22em] text-primary">
-                  Manager Terminal
+                  Live Activity Feed
                 </div>
 
                 <div className="grid gap-1 p-2 font-mono text-sm">
@@ -733,12 +737,12 @@ export function LandingPage() {
                   <div className="flex items-center gap-3">
                     <DatabaseZap className="h-5 w-5 text-primary" />
                     <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                      Local State Mirror
+                      Offline-Safe Saving
                     </div>
                   </div>
                   <p className="mt-3 text-sm leading-6 text-white/72">
-                    User interaction writes into local React state first. The sync badge then flips
-                    to simulate a cloud confirmation path without leaving the browser.
+                    Each step is saved immediately, then synced after the connection settles. This
+                    helps staff keep working in lifts, basements, and parking levels.
                   </p>
                 </div>
 
@@ -746,12 +750,12 @@ export function LandingPage() {
                   <div className="flex items-center gap-3">
                     <ShieldCheck className="h-5 w-5 text-primary" />
                     <div className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-                      Verification Chain
+                      Manager Visibility
                     </div>
                   </div>
                   <p className="mt-3 text-sm leading-6 text-white/72">
-                    Scan event, GPS request, distance calculation, and task completion all surface
-                    as discrete manager-readable log entries.
+                    Every check-in and completed task appears as a clear progress update so
+                    supervisors know what has been done without chasing the team.
                   </p>
                 </div>
               </div>
@@ -768,11 +772,12 @@ export function LandingPage() {
                 Contact
               </div>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white">
-                Ready to roll this into a live building pilot.
+                Ready to improve cleaning visibility across your properties?
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-7 text-white/72">
-                Use the playground to validate the UX path, then move into the protected operator
-                flow for scanning, task logging, and manager administration. Contact:
+                If you manage a residence, supervise cleaning teams, or run a cleaning company,
+                CondoClean can help you improve accountability, consistency, and reporting.
+                Contact:
                 <a
                   href="mailto:condoclean@arwindpianist.com"
                   className="ml-2 font-mono text-primary transition-colors hover:text-white"
@@ -788,7 +793,7 @@ export function LandingPage() {
                 asChild
                 className="h-14 rounded-[4px] border-4 border-primary bg-primary px-6 text-base font-semibold text-black hover:bg-primary"
               >
-                <a href="#playground">Run the Playground</a>
+                <a href="#playground">See the Demo</a>
               </Button>
               <Button
                 asChild

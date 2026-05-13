@@ -11,9 +11,9 @@ const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jet
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://condoclean.arwindpianist.com'),
-  title: 'CondoClean | Facility verification',
+  title: 'CondoClean | Cleaning Accountability Made Clear',
   description:
-    'QR verified cleaning logs with geofence checks. Audit ready data for building management.',
+    'Help your management team track cleaning work, verify task completion, and improve visibility across residential properties.',
   generator: 'CondoClean',
   applicationName: 'CondoClean',
   keywords: ['condo management', 'cleaning', 'facility management', 'JMB', 'MC', 'Malaysia'],
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     title: 'CondoClean',
   },
   openGraph: {
-    title: 'CondoClean | Facility verification',
+    title: 'CondoClean | Cleaning Accountability Made Clear',
     description:
-      'QR verified cleaning logs with geofence checks. Audit ready data for building management.',
+      'Help your management team track cleaning work, verify task completion, and improve visibility across residential properties.',
     url: 'https://condoclean.arwindpianist.com',
     siteName: 'CondoClean',
     images: [
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CondoClean | Facility verification',
+    title: 'CondoClean | Cleaning Accountability Made Clear',
     description:
-      'QR verified cleaning logs with geofence checks. Audit ready data for building management.',
+      'Help your management team track cleaning work, verify task completion, and improve visibility across residential properties.',
     images: ['/link-preview.png'],
   },
   icons: {

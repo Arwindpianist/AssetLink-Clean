@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { LandingPage } from '@/components/landing/landing-page'
 
 export const metadata: Metadata = {
-  title: 'CondoClean | Real-Time Accountability',
+  title: 'CondoClean | Cleaning Accountability Made Clear',
   description:
-    'Geofenced cleaning management with QR validation, offline-safe logging, and native web push alerts.',
+    'Help your management team track cleaning work, verify task completion, and improve visibility across residential properties.',
 }
 
 export default function Home() {
