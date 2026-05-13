@@ -24,6 +24,30 @@ export const metadata: Metadata = {
     statusBarStyle: 'black-translucent',
     title: 'CondoClean',
   },
+  openGraph: {
+    title: 'CondoClean | Facility verification',
+    description:
+      'QR verified cleaning logs with geofence checks. Audit ready data for building management.',
+    url: 'https://condoclean.arwindpianist.com',
+    siteName: 'CondoClean',
+    images: [
+      {
+        url: '/link-preview.png',
+        width: 1024,
+        height: 576,
+        alt: 'CondoClean landing page preview',
+      },
+    ],
+    locale: 'en_MY',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CondoClean | Facility verification',
+    description:
+      'QR verified cleaning logs with geofence checks. Audit ready data for building management.',
+    images: ['/link-preview.png'],
+  },
   icons: {
     icon: [
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
